@@ -6,6 +6,53 @@
     <title>Document</title>
     <link rel="stylesheet" href="styles/style.css" />
   </head>
-  <body></body>
+  <body>
+    <div class="app">
+      <h1>Менеджер задач</h1>
+
+      <section class="controls">
+        <div class="filter-group">
+          <label>Статус:</label>
+          <button data-status="all" class="status-btn active">Все</button>
+          <button data-status="completed" class="status-btn">
+            Выполненные
+          </button>
+          <button data-status="incomplete" class="status-btn">
+            Невыполненные
+          </button>
+        </div>
+
+        <div class="filter-group">
+          <label for="user-filter">Пользователь:</label>
+          <select id="user-filter">
+            <option value="all">Все</option>
+            <!-- сюда добавим пользователей из JS -->
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="search">Поиск по заголовку:</label>
+          <input
+            type="text"
+            id="search"
+            placeholder="Введите часть заголовка..."
+          />
+        </div>
+      </section>
+
+      <section class="stats">
+        <div>Всего задач: <span id="stats-total">0</span></div>
+        <div>
+          Выполнено: <span id="stats-completed">0</span> (<span
+            id="stats-percent"
+            >0</span
+          >%)
+        </div>
+        <div>Осталось: <span id="stats-remaining">0</span></div>
+      </section>
+
+      <section class="todo-list" id="todo-list"></section>
+    </div>
+  </body>
   <script src="scripts/script.js"></script>
 </html>
